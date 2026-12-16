@@ -1,0 +1,25 @@
+<div class="global-header">
+  <span class="sr-only">
+    <h1>
+      <%= t("header.staff_interface") %>
+    </h1>
+  </span>
+  <nav class="global-header-nav">
+    <%= render "site/branding" %>
+    <ul class="list-unstyled ml-auto d-flex gap-x-2 bg-light rounded-bottom shadow-sm">
+      <%= render "shared/header_user" %>
+      <% if ArchivesSpaceHelp.enabled? %>
+        <li class="d-flex align-items-center<%= (session[:user] ? ' mr-3' : '') %>"><%= link_to_help %></li>
+        <%# .mr-3 used above to align link_to_help with the other below it %>
+      <% end %>
+    </ul>
+  </nav>
+  <%# optionally display a frontend announcement %>
+  <% if AppConfig[:display_frontend_announcement] %>
+    <div class="d-flex p-2 announcement bg-warning">
+      <div class="mb-0 flex-grow-1 text-center text-announcement">
+        <%= t('announcements.alert').html_safe %>
+      </div>
+    </div>
+  <% end %>
+</div>

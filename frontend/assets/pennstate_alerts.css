@@ -1,0 +1,9 @@
+/* announcement styles */
+.bg-warning {
+  background-color: #ffc107 !important;
+}
+
+.announcement {
+  font-weight: bold;
+  border-bottom: 3px solid #6c757d;
+}
